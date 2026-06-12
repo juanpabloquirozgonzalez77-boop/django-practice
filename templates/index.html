@@ -1,24 +1,51 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
-    <!--Custom Styling-->
-    <link rel="stylesheet" href="{% static 'custom.css' %}" type="text/css">
-</head>
-<body>
-    <h1>{{course_title|default:"N/A"}}</h1> 
-    <p>Today's date {{current_date|date:"F j, Y"}}</p>
+    {% load static %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        
+        <!--Custom Styling-->
+        <link rel="stylesheet" href="{% static 'custom.css' %}" type="text/css">
 
-    <h2>User Information</h2>
-    <p>Name: {{user.name}}</p>
-    <p>Email: {{user.email}}</p>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+            }
 
-    <h2>Product Price</h2>
-    <p>$ {{ product_price|floatformat:2 }}</p>
-    <p>{{ random_text|truncatechars:20}}</p>
-</body> 
-</html>
+            .product-container {
+                border: 1px solid #ccc;
+                padding: 10px;
+                margin-bottom: 10px;
+                width: 300px;
+            }
+
+            .product-name {
+                font-weight: bold;
+            }
+
+            .product-price {
+                color: green;
+            }
+
+
+
+        </style>
+    </head>
+        <body>
+            {% for product in products %}
+                <div class="product-container">
+                    <p>
+                        <span class="product-name">
+                            {{ forloop.counter }}.{{ product.name }}
+                        </span>
+                        <br>
+                        <span class="product-price">
+                            ${{ product.price|floatformat:2 }}
+                        </span>
+                    </p>
+                </div>
+            {% endfor %}
+        </body> 
+    </html>

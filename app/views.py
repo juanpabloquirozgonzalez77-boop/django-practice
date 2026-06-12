@@ -1,15 +1,16 @@
 from django.shortcuts import render
-from django.http import HttpResponse
-from datetime import datetime
+
 # Create your views here.
 def index(request):
+    products = [
+        {'name': 'Laptop','price':  999.99},
+        {'name': 'Smartphone', 'price': 499.99},
+        {'name': 'Headphones','price': 99.99},
+        {'name': 'Camera', 'price': 799.99}
+    ]
+    # my_products_set = set()
+    # my_products_set.add(frozenset(products))
     context = {
-        "current_date": datetime.now,
-        "user": {
-            'name': 'John Doe',
-            'email': 'john@example.com'
-        },
-        "product_price": 199.9999,
-        "random_text": 'Lorem ipsum dolor sit amet, consectetur  adispiscing elit.'
-    }
+       "products": products
+    }       
     return render(request, "index.html", context)
